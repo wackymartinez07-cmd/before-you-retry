@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="tensorpass-site-key" content="tpk_fGYC_fS9JxcVtC9XzAm2q2qN">
+  <title>Before You Retry · A support case file</title>
+  <meta name="description" content="A chat stopped after an order was approved. Compare three fictional shop records and decide what to do next.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M2 9a3 3 0 0 1 3-3h9l4 4h12a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="currentColor"/>
+        <path d="M11 20l4 4 9-9" fill="none" stroke="#fffdf6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Before You Retry
+    </div>
+    <small>Fictional shop · No real orders or payments</small>
+  </header>
+  <main>
+    <div class="spread">
+      <section class="conversation" aria-labelledby="question">
+        <fieldset id="choices" disabled>
+          <legend>Choose a case</legend>
+          <div class="radios">
+            <label><input type="radio" name="case" value="A" checked> Case A</label>
+            <label><input type="radio" name="case" value="B"> Case B</label>
+            <label><input type="radio" name="case" value="C"> Case C</label>
+          </div>
+        </fieldset>
+        <p class="caption visitor">Visitor</p>
+        <h1 id="question">The chat stopped after I approved my order. Should I place it again?</h1>
+        <div class="reply">
+          <h2 class="caption">Support</h2>
+          <p>Please don’t place the order again yet. The chat stopped before we got confirmation. Let’s check what the shop recorded.</p>
+        </div>
+        <button id="check" type="button" aria-controls="evidence follow-up" disabled>
+          Check shop record
+          <svg width="21" height="20" viewBox="0 0 21 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <noscript><p>Check your order history or contact the shop before trying again. Turn on JavaScript to compare the sample records.</p></noscript>
+      </section>
+
+      <section class="record" aria-labelledby="record-title">
+        <header>
+          <h2 id="record-title">Shop record</h2>
+          <span id="case-id" class="caption">Case A</span>
+        </header>
+        <p id="status" role="status" aria-live="polite" aria-atomic="true">Approved · Answer stopped · Outcome unknown</p>
+        <div id="cover">
+          <svg viewBox="0 0 330 218" fill="none" aria-hidden="true">
+            <circle cx="165" cy="111" r="100" fill="#f1ecdd"/>
+            <path d="M108 93 53 189h149l-44-109" fill="#ffe4a0" opacity=".7"/>
+            <g stroke="#263d39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M25 189h282m-269 8h31m199 0h16"/>
+              <path d="M253 181c38 0 18-25 43-25h7"/>
+              <path d="m221 177 34-86-89-49-3 7 82 46-32 82Z" fill="#fffdf6"/>
+              <path d="M187 40q-6-18-20-13l-9 6 12 19Z" fill="#368476"/>
+              <circle cx="250" cy="93" r="10" fill="#eab955"/><path d="M250 93h.1"/>
+              <circle cx="141" cy="86" r="15" fill="#fff5c2"/>
+              <path d="M94 71q12-4 18-23c9-29 48-32 61-7q7 12 3 29-4 17 6 33Z" fill="#298475"/>
+              <path d="M124 49q5-15 20-16" stroke="#b8dbbf" stroke-width="4"/>
+              <path d="M182 189v-5q0-9 12-9h49q11 0 11 9v5Z" fill="#298475"/>
+              <path d="M198 175v-6h10v6" fill="#eab955"/>
+              <path d="M94 95 83 109m36 1-4 14m51-9 4 9" stroke="#aa7023"/>
+              <path d="m66 189 19-48 10 5 9-5 9 5 9-5 9 5 9-5 9 5 9-5-16 48Z" fill="#fffdf6"/>
+              <path d="M93 157h46m-50 9h27m-31 9h15m26-9h9" stroke-width="2"/>
+            </g>
+          </svg>
+          <p>One desk lamp</p>
+          <small>What the visitor meant to buy</small>
+        </div>
+        <div id="evidence" hidden>
+          <h3 class="caption">Illustrative timeline</h3>
+          <ol id="timeline"></ol>
+          <h3 class="caption">Saved orders</h3>
+          <ul id="orders"></ul>
+          <p class="payment">Payment status unknown</p>
+        </div>
+      </section>
+
+      <section id="follow-up" class="reply" aria-live="polite" hidden>
+        <h2 class="caption">Support follow-up</h2>
+        <p></p>
+      </section>
+    </div>
+    <section id="guidance" aria-label="More help" hidden>
+      <details>
+        <summary>I approved an order but didn’t get a confirmation</summary>
+        <p>Approval gives the shop permission to place an order. It doesn’t tell you whether the shop received it or took payment.</p>
+        <p>Check the shop’s Orders page and look for a confirmation email. If you find one order, keep its reference. If there’s no record or you can’t open the page, don’t place the order again yet. If you see two orders, ask the shop to review both.</p>
+        <p>Use the shop’s official support channel. Give the approximate time you tried to order and any references you found. Never send card details or passwords.</p>
+      </details>
+      <details>
+        <summary>For the shop owner</summary>
+        <p>Did the requests share one ID? Please check how many orders the shop saved for that ID. If there are two references, compare them with the intended purchase. Check payment separately with your payment provider. Please leave card details and customer information out of your reply.</p>
+      </details>
+    </section>
+    <section id="assistant" aria-labelledby="ai-title" hidden>
+      <h2 id="ai-title">Optional second opinion</h2>
+      <p>AI Connect can explain this record. It can’t check a payment or change an order. If it gets something wrong or you run out of free answers, use the shop record and support reply above.</p>
+      <p>Opening the chat loads AI Connect from jsDelivr and tells TensorPass this site opened the chat. It won’t send a question for you.</p>
+      <p>Discuss only these fictional facts. Free model providers may use questions and tool results for training. Never enter real customer, card, password or order information. <a href="https://tensorpass.app/privacy">TensorPass privacy policy</a></p>
+      <button id="ask" type="button">Ask AI Connect about this case</button>
+      <div id="chat"></div>
+    </section>
+  </main>
+  <footer>Independent support case study <span aria-hidden="true">/</span> Fictional records</footer>
+</body>
+</html>
