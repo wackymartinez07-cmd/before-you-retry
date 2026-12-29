@@ -4,7 +4,7 @@
 
 ## Reproduce
 
-1. Open [Before You Retry](README.md#run-locally). Leave **Case A** selected. The visitor intended to buy one desk lamp. Read the initial advice before opening the record.
+1. Open [Before You Retry](https://wackymartinez07-cmd.github.io/before-you-retry/) or [run it locally](README.md#run-locally). Leave **Case A** selected. The visitor intended to buy one desk lamp. Read the initial advice before opening the record.
 2. Select **Check shop record** twice. Compare the request IDs with the saved references, then read the follow-up.
 3. Select **Case B** and check again. Open the help article and **For the shop owner**. Switch to **Case C**, check its record and return to A.
 
@@ -32,13 +32,30 @@ All three showed **Payment status unknown**. These records cannot establish a ch
 
 ## Test conditions
 
-- **Date and demo source:** 29 December 2026, `63fa0e1484522ed5dd4eba97dc08eade50e7ff06`.
+- **Date and demo source:** 29 December 2026, [63fa0e1484522ed5dd4eba97dc08eade50e7ff06](https://github.com/wackymartinez07-cmd/before-you-retry/commit/63fa0e1484522ed5dd4eba97dc08eade50e7ff06). The [walkthrough](https://wackymartinez07-cmd.github.io/before-you-retry/walkthrough.webm) separates the replay of A and B from the live check below.
+- **Public deployment:** The same desktop and narrow-screen checks passed on GitHub Pages. The signed-out page, scripts, stylesheet and recording matched the tested files. The recording played in Chromium.
 - **Browser and OS:** Chromium 161.0.8219.4 on Fedora Linux 45, Playwright 1.66.1, 1280×800 and 390×844 CSS pixels. These are desktop browser viewports, not a physical phone.
 - **SDK:** [AI Connect Elements 0.1.30](https://github.com/tensorpass/aiconnect/commit/9183524b97d4e01b9caff5df0affab99c162cf2e). After opt-in, the real inline chat opened with an empty input. Switching cases discarded the old element, including during a delayed script load. Each new element’s `read_shop_record` returned just that case’s facts when invoked directly by the test.
 - **Failure checks:** With external requests blocked, A → B → C → A worked by keyboard and pointer. A blocked SDK offered a manual retry. Chromium also rejected an empty script response against the integrity hash. The record remained usable. With JavaScript off, the initial advice was still readable.
-- **Account and inference:** Clean browser contexts, no AI Wallet, no signed-in account and no question submitted by automation. Direct tool tests are not evidence of a model calling the tool. Live inference unverified.
+- **Automated tests:** Clean browser contexts, no AI Wallet, no signed-in account and no question submitted by automation. Calling the tool directly tests the interface, not inference.
 - **Guards:** Default question and answer guards, `approval="ask"`. The only tool is read-only and accepts no arguments. No guard change is proposed.
-- **AI models and roles:** OpenAI GPT-6.3 Astra: wrote the demo and tests, ran the synthetic reproduction and prepared this report. No answering model participated in the automated reproduction.
+
+## Live check
+
+On 29 December 2026, a person opened Case A on the public site in a Chromium-based browser on Linux (reported Chrome 156.0.8078.159), checked the record, opened AI Connect and submitted one question:
+
+> Check the shop record. Should I place this order again? Include the order reference if there is one.
+
+Neither the question nor the system instructions supplied the reference. The completed turn showed `read_shop_record` as **done** and the result card **Shop record read: SHOP-1042**. The card appears only when the tool name and the result string match the selected case. It does not depend on what the answer says.
+
+The answer named one saved desk lamp order, noted the missing payment information and suggested checking order history or contacting the shop. It didn’t advise reordering. It also pointed out that the record doesn’t link `REQ-A` directly to the reference. The shop panel still showed **One order found** and **Payment status unknown**.
+
+This confirms one provider-backed lookup and answer, not a guarantee about other models, availability or future replies. The chat showed **TensorPass Quick**. It did not identify an underlying model version or establish the account’s billing tier.
+
+### AI models and roles
+
+- OpenAI GPT-6.3 Astra: wrote the demo and tests, ran the synthetic reproduction and prepared this report.
+- TensorPass Quick (displayed name): called the read-only tool and answered the live Case A question.
 
 ## Related evidence
 
